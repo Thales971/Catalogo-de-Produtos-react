@@ -1,0 +1,207 @@
+.container {
+    position: relative;
+    max-width: 1080px;
+    margin: 32px auto;
+    padding: clamp(24px, 3.5vw, 40px);
+    border: 1px solid #d7dfeb;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 5px;
+    background: linear-gradient(90deg, #0f172a 0%, #1d4ed8 55%, #0f766e 100%);
+}
+
+.container h1 {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 18px;
+    text-align: center;
+    color: #0f172a;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+}
+
+.container h1::after {
+    content: '';
+    display: block;
+    width: 72px;
+    height: 4px;
+    margin: 16px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0f172a, #1d4ed8, #0f766e);
+}
+
+.botoesFiltro {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 24px 0 20px;
+    flex-wrap: wrap;
+    padding: 10px;
+    border-radius: 20px;
+    background: #f8fbff;
+    border: 1px solid #dbe3ef;
+}
+
+.botoesFiltro button {
+    flex: 0 1 160px;
+    padding: 12px 18px;
+    border: 1px solid #cfd8e6;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #ffffff 0%, #eef3f8 100%);
+    color: #0f172a;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: 0 8px 16px rgba(15, 23, 42, 0.06);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.botoesFiltro button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px rgba(15, 23, 42, 0.1);
+    background: linear-gradient(180deg, #ffffff 0%, #e4ebf3 100%);
+}
+
+.botoesFiltro button:focus-visible {
+    outline: 3px solid rgba(29, 78, 216, 0.22);
+    outline-offset: 2px;
+}
+
+.botoesFiltro button.botaoAtivo {
+    background: linear-gradient(135deg, #0f172a 0%, #1f2a37 45%, #1d4ed8 100%);
+    color: #ffffff;
+    border-color: rgba(15, 23, 42, 0.18);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+    transform: translateY(-1px);
+}
+
+.botoesFiltro button.botaoAtivo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(15, 23, 42, 0.2);
+}
+
+.avisoCategoria {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto 26px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: #f8fbff;
+    border: 1px solid #dbe3ef;
+    color: #475569;
+    font-size: 0.95rem;
+}
+
+.avisoCategoria strong {
+    color: #0f172a;
+}
+
+.gradeProdutos {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 232px;
+    padding: 24px;
+    border: 1px solid #dbe3ef;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.22s ease,
+        border-color 0.22s ease;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0f172a, #1d4ed8 50%, #0f766e 100%);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px rgba(15, 23, 42, 0.1);
+    border-color: rgba(29, 78, 216, 0.16);
+}
+
+.card h3 {
+    padding-top: 8px;
+    margin-bottom: 12px;
+    color: #0f172a;
+    font-size: 1.12rem;
+    line-height: 1.35;
+}
+
+.badge {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(29, 78, 216, 0.08);
+    border: 1px solid rgba(29, 78, 216, 0.12);
+    color: #1d4ed8;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.preco {
+    margin-top: auto;
+    padding-top: 18px;
+    color: #0f766e;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+@media (max-width: 768px) {
+    .container {
+        margin: 18px auto;
+        border-radius: 22px;
+    }
+
+    .botoesFiltro {
+        border-radius: 18px;
+    }
+
+    .botoesFiltro button {
+        flex: 1 1 140px;
+        min-width: 0;
+    }
+
+    .gradeProdutos {
+        grid-template-columns: 1fr;
+    }
+}
